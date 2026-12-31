@@ -85,6 +85,7 @@ st.markdown(
         }}
         div.st-key-hero_banner [data-testid="stHorizontalBlock"] {{
             align-items: center;
+            flex-wrap: wrap;
         }}
         .hero-title {{
             color: #FFFFFF;
@@ -103,8 +104,8 @@ st.markdown(
         div.st-key-hero_banner div[data-testid="stRadio"] > div {{
             flex-direction: row;
             justify-content: flex-end;
-            gap: 8px;
-            flex-wrap: nowrap;
+            gap: 6px;
+            flex-wrap: wrap;
         }}
         div.st-key-hero_banner div[data-testid="stRadio"] label {{
             background: {NAVY_BTN};
@@ -114,7 +115,6 @@ st.markdown(
             margin: 0;
             cursor: pointer;
             text-align: center;
-            min-width: 96px;
             transition: all 0.15s ease;
         }}
         div.st-key-hero_banner div[data-testid="stRadio"] label p {{
@@ -135,16 +135,34 @@ st.markdown(
             color: #FFFFFF !important;
             font-weight: 700 !important;
         }}
-        /* Hide radio circle dot completely */
-        div.st-key-hero_banner div[data-testid="stRadio"] label > div:first-child {{
+        /* Hide radio circle dot completely across Streamlit versions */
+        div.st-key-hero_banner div[data-testid="stRadio"] label > div:first-child,
+        div.st-key-hero_banner div[data-testid="stRadio"] [data-baseweb="radio"] > div:first-child,
+        div.st-key-hero_banner div[data-testid="stRadio"] label > div:not(:has([data-testid="stMarkdownContainer"])),
+        div.st-key-hero_banner div[data-testid="stRadio"] svg,
+        div.st-key-hero_banner div[data-testid="stRadio"] input {{
             display: none !important;
+            width: 0 !important;
+            height: 0 !important;
+            margin: 0 !important;
+            padding: 0 !important;
         }}
-        /* KPI cards — strict equal height, no mid-number wrapping, no overflow */
+        @media (max-width: 1100px) {{
+            div.st-key-hero_banner [data-testid="stColumn"] {{
+                flex: 1 1 100% !important;
+                width: 100% !important;
+            }}
+            div.st-key-hero_banner div[data-testid="stRadio"] > div {{
+                justify-content: flex-start;
+                margin-top: 6px;
+            }}
+        }}
+        /* KPI cards — strict equal height, no mid-number wrapping, clean 1-2 line labels */
         .kpi-card {{
             background: {CARD_BG};
             border: 1px solid {BORDER};
             border-radius: 10px;
-            padding: 12px 14px;
+            padding: 10px 12px;
             box-shadow: 0 1px 3px rgba(15, 23, 42, 0.06);
             margin-bottom: 10px;
             height: 92px;
@@ -155,13 +173,12 @@ st.markdown(
             box-sizing: border-box;
         }}
         .kpi-label {{
-            font-size: clamp(0.68rem, 0.78vw, 0.79rem);
+            font-size: clamp(0.68rem, 0.76vw, 0.78rem);
             color: #475569;
             font-weight: 500;
             margin-bottom: 4px;
-            white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
+            line-height: 1.15;
+            white-space: normal;
         }}
         .kpi-value {{
             font-size: clamp(1.05rem, 1.5vw, 1.6rem);
@@ -1093,7 +1110,7 @@ else:
                 .sort_values("Export_Ton", ascending=True)
             )
             max_pl = (pl["Export_Ton"] + pl["Import_Ton"]).max()
-            tv_pl, tt_pl = fmt_axis_ticks_bn(max_pl, 0.5e9 if max_pl >= 1e9 else 0.2e9)
+            tv_pl, tt_pl = fmt_axis_ticks_bn(max_pl, 1e9 if max_pl >= 1.2e9 else 0.5e9)
             fig_pl = go.Figure()
             fig_pl.add_trace(
                 go.Bar(
