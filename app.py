@@ -79,47 +79,58 @@ st.markdown(
             background-color: {NAVY} !important;
             border: 2px solid {TEAL} !important;
             border-radius: 10px !important;
-            padding: 18px 24px !important;
+            padding: 20px 24px !important;
             margin-bottom: 14px !important;
             box-shadow: 0 2px 6px rgba(15, 45, 92, 0.14) !important;
         }}
-        div.st-key-hero_banner [data-testid="stHorizontalBlock"] {{
+        div.st-key-hero_banner > div[data-testid="stHorizontalBlock"] {{
             align-items: center !important;
-            gap: 12px !important;
+            gap: 16px !important;
+        }}
+        div.st-key-hero_banner [data-testid="stColumn"] {{
+            display: flex !important;
+            flex-direction: column !important;
+            justify-content: center !important;
         }}
         div.st-key-hero_banner [data-testid="stVerticalBlock"],
-        div.st-key-hero_banner [data-testid="stElementContainer"] {{
+        div.st-key-hero_banner [data-testid="stElementContainer"],
+        div.st-key-hero_banner [data-testid="stMarkdownContainer"] {{
             gap: 0 !important;
             margin: 0 !important;
             padding: 0 !important;
         }}
-        div.st-key-hero_banner [data-testid="stMarkdownContainer"] {{
-            padding: 2px 0 !important;
+        div.st-key-hero_banner [data-testid="stMarkdownContainer"] p:last-child {{
+            margin-bottom: 0 !important;
         }}
         .hero-title {{
             color: #FFFFFF !important;
-            font-size: clamp(1.0rem, 1.3vw, 1.32rem) !important;
+            font-size: clamp(0.95rem, 1.3vw, 1.32rem) !important;
             font-weight: 700 !important;
             letter-spacing: 0.01em !important;
-            margin: 0 0 5px 0 !important;
+            margin: 0 0 6px 0 !important;
             line-height: 1.28 !important;
             padding: 0 !important;
+            word-break: break-word;
+            overflow-wrap: break-word;
         }}
         .hero-sub {{
             color: #CBD5E1 !important;
-            font-size: clamp(0.74rem, 0.85vw, 0.84rem) !important;
+            font-size: clamp(0.76rem, 0.85vw, 0.85rem) !important;
             margin: 0 !important;
-            line-height: 1.35 !important;
+            line-height: 1.38 !important;
             padding: 0 !important;
+            word-break: break-word;
+            overflow-wrap: break-word;
         }}
         /* Page Navigator buttons inside dark navy banner (zero bullet dots!) */
         div.st-key-hero_banner button {{
             border-radius: 7px !important;
-            padding: 8px 10px !important;
-            font-size: 0.79rem !important;
-            line-height: 1.2 !important;
+            padding: 8px 8px !important;
+            font-size: clamp(0.68rem, 0.78vw, 0.79rem) !important;
+            line-height: 1.22 !important;
             min-height: 40px !important;
-            white-space: nowrap !important;
+            height: 100% !important;
+            white-space: normal !important;
             transition: all 0.15s ease !important;
         }}
         div.st-key-hero_banner button[kind="secondary"] {{
@@ -140,9 +151,58 @@ st.markdown(
             font-weight: 700 !important;
         }}
         div.st-key-hero_banner button p {{
-            font-size: 0.79rem !important;
+            font-size: clamp(0.68rem, 0.78vw, 0.79rem) !important;
             margin: 0 !important;
+            line-height: 1.22 !important;
             color: inherit !important;
+        }}
+        /* Responsive Tablet & Mobile: clear breathing room between description & 3 nav buttons */
+        @media (max-width: 1024px) {{
+            div.st-key-hero_banner {{
+                padding: 18px 18px !important;
+            }}
+            div.st-key-hero_banner > div[data-testid="stHorizontalBlock"] {{
+                flex-wrap: wrap !important;
+                gap: 14px !important;
+            }}
+            div.st-key-hero_banner > div[data-testid="stHorizontalBlock"] > div[data-testid="stColumn"] {{
+                flex: 1 1 100% !important;
+                width: 100% !important;
+                min-width: 100% !important;
+            }}
+            div.st-key-hero_banner > div[data-testid="stHorizontalBlock"] > div[data-testid="stColumn"]:last-child {{
+                margin-top: 8px !important;
+            }}
+            div.st-key-hero_banner div[data-testid="stColumn"] div[data-testid="stHorizontalBlock"] {{
+                flex-direction: row !important;
+                flex-wrap: nowrap !important;
+                gap: 8px !important;
+            }}
+            div.st-key-hero_banner div[data-testid="stColumn"] div[data-testid="stHorizontalBlock"] > div[data-testid="stColumn"] {{
+                flex: 1 1 0 !important;
+                min-width: 0 !important;
+                width: auto !important;
+            }}
+        }}
+        @media (max-width: 640px) {{
+            .block-container {{
+                padding-left: 0.75rem !important;
+                padding-right: 0.75rem !important;
+            }}
+            div.st-key-hero_banner {{
+                padding: 16px 16px !important;
+            }}
+            div.st-key-hero_banner > div[data-testid="stHorizontalBlock"] > div[data-testid="stColumn"]:last-child {{
+                margin-top: 12px !important;
+            }}
+            .hero-title {{
+                font-size: 0.98rem !important;
+                margin-bottom: 6px !important;
+            }}
+            .hero-sub {{
+                font-size: 0.78rem !important;
+                line-height: 1.42 !important;
+            }}
         }}
         /* Filter slicer white cards (matching Power BI!) */
         div[class*="st-key-slicer_"] {{
@@ -728,18 +788,33 @@ if page == "Hal. 1: Ringkasan":
                     x=xc,
                     y=combo["Avg_Monthly"],
                     name="Rata-rata Volume Bulanan (Ton)",
-                    mode="lines+markers+text",
-                    text=[f"{v / 1e6:.0f}M" for v in combo["Avg_Monthly"]],
-                    textposition="top center",
-                    textfont=dict(color=TEXT, size=9.5),
+                    mode="lines+markers",
                     line=dict(color=CORAL, width=3, shape="spline"),
-                    marker=dict(size=6, color=CORAL),
+                    marker=dict(size=7, color=CORAL, line=dict(color="#FFFFFF", width=1.5)),
                     yaxis="y2",
                     hovertemplate="%{x}<br>Rata-rata/Bln: %{y:,.0f} ton<extra></extra>",
                 )
             )
+            # Crisp white pill badges behind every Avg_Monthly label so always readable over blue bars!
+            avg_annotations = [
+                dict(
+                    x=row["XLabel"],
+                    y=row["Avg_Monthly"],
+                    yref="y2",
+                    text=f"<b>{row['Avg_Monthly'] / 1e6:.0f}M</b>",
+                    showarrow=False,
+                    yshift=15,
+                    font=dict(color=NAVY, size=9.5, family="Segoe UI, sans-serif"),
+                    bgcolor="rgba(255, 255, 255, 0.94)",
+                    bordercolor=CORAL,
+                    borderwidth=1,
+                    borderpad=2,
+                )
+                for _, row in combo.iterrows()
+            ]
             fig_cb.update_layout(
-                **base_layout(height=305, margin=dict(l=12, r=12, t=28, b=20)),
+                **base_layout(height=305, margin=dict(l=12, r=12, t=30, b=20)),
+                annotations=avg_annotations,
                 yaxis=dict(
                     tickvals=[0, 20000, 40000, 60000, 80000],
                     ticktext=["0K", "20K", "40K", "60K", "80K"],
@@ -752,7 +827,7 @@ if page == "Hal. 1: Ringkasan":
                     side="right",
                     tickvals=[40e6, 50e6, 60e6, 70e6],
                     ticktext=["40M", "50M", "60M", "70M"],
-                    range=[38e6, max(combo["Avg_Monthly"].max() * 1.18, 68e6)],
+                    range=[36e6, max(combo["Avg_Monthly"].max() * 1.24, 72e6)],
                     showgrid=False,
                     title="",
                 ),
@@ -1054,6 +1129,13 @@ else:
             # Show clean "M" format matching Power BI (1158M, 994M, 447M, 406M) — never "G"!
             fig_tm.update_traces(
                 texttemplate="<b>%{label}</b><br>%{customdata[4]}",
+                marker=dict(
+                    line=dict(color="#FFFFFF", width=2.5),
+                    pad=dict(t=24, l=4, r=4, b=4),
+                ),
+                root_color="#E2E8F0",
+                tiling=dict(pad=4),
+                pathbar=dict(visible=True, thickness=20, textfont=dict(size=10.5)),
                 hovertemplate=(
                     "<b>%{label}</b><br>"
                     "Total Volume: %{value:,.0f} ton<br>"
