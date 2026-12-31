@@ -767,10 +767,11 @@ if page == "Hal. 1: Ringkasan":
                 lambda r: r["Total_Ton"] / max(months_per_status[r["Status_Tahun"]], 1), axis=1
             )
             xc = combo["XLabel"].tolist()
+            xi = list(range(len(xc)))
             fig_cb = go.Figure()
             fig_cb.add_trace(
                 go.Bar(
-                    x=xc,
+                    x=xi,
                     y=combo["Port_Calls"],
                     name="Total Port Calls",
                     marker_color=BLUE,
@@ -779,42 +780,53 @@ if page == "Hal. 1: Ringkasan":
                     textposition="inside",
                     insidetextanchor="start",
                     textfont=dict(color="#FFFFFF", size=9.5),
+                    customdata=xc,
                     yaxis="y",
-                    hovertemplate="%{x}<br>Port Calls: %{y:,.0f}<extra></extra>",
+                    hovertemplate="%{customdata}<br>Port Calls: %{y:,.0f}<extra></extra>",
                 )
             )
             fig_cb.add_trace(
                 go.Scatter(
-                    x=xc,
+                    x=xi,
                     y=combo["Avg_Monthly"],
                     name="Rata-rata Volume Bulanan (Ton)",
                     mode="lines+markers",
                     line=dict(color=CORAL, width=3, shape="spline"),
                     marker=dict(size=7, color=CORAL, line=dict(color="#FFFFFF", width=1.5)),
+                    customdata=xc,
                     yaxis="y2",
-                    hovertemplate="%{x}<br>Rata-rata/Bln: %{y:,.0f} ton<extra></extra>",
+                    hovertemplate="%{customdata}<br>Rata-rata/Bln: %{y:,.0f} ton<extra></extra>",
                 )
             )
-            # Crisp white pill badges behind every Avg_Monthly label so always readable over blue bars!
+            # Crisp white pill badges using exact numeric x-index (impossible for Plotly.js to misparse!)
             avg_annotations = [
                 dict(
-                    x=row["XLabel"],
+                    x=i,
+                    xref="x",
                     y=row["Avg_Monthly"],
                     yref="y2",
                     text=f"<b>{row['Avg_Monthly'] / 1e6:.0f}M</b>",
                     showarrow=False,
-                    yshift=15,
+                    yshift=16,
                     font=dict(color=NAVY, size=9.5, family="Segoe UI, sans-serif"),
                     bgcolor="rgba(255, 255, 255, 0.94)",
                     bordercolor=CORAL,
                     borderwidth=1,
                     borderpad=2,
                 )
-                for _, row in combo.iterrows()
+                for i, (_, row) in enumerate(combo.iterrows())
             ]
             fig_cb.update_layout(
                 **base_layout(height=305, margin=dict(l=12, r=12, t=30, b=20)),
                 annotations=avg_annotations,
+                xaxis=dict(
+                    tickmode="array",
+                    tickvals=xi,
+                    ticktext=xc,
+                    range=[-0.55, max(len(xc) - 0.45, 0.55)],
+                    title="",
+                    showgrid=False,
+                ),
                 yaxis=dict(
                     tickvals=[0, 20000, 40000, 60000, 80000],
                     ticktext=["0K", "20K", "40K", "60K", "80K"],
@@ -832,7 +844,6 @@ if page == "Hal. 1: Ringkasan":
                     title="",
                 ),
             )
-            fig_cb.update_xaxes(type="category", categoryorder="array", categoryarray=xc, title="")
             st.plotly_chart(fig_cb, width="stretch", config={"displayModeBar": False})
 
 
