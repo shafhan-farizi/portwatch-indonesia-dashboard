@@ -1,0 +1,102 @@
+portid,portname,Provinsi,Pulau,Tipe_Lokasi,Catatan
+port152,Blanglancang,Aceh,Sumatera,Darat,Kota Lhokseumawe (Arun/Blang Lancang)
+port625,Lafarge,Aceh,Sumatera,Darat,Kab. Aceh Besar (Lhoknga - PT Lafarge/SBA)
+port2300,PLTU Nagan Raya,Aceh,Sumatera,Darat,Kab. Nagan Raya
+port2157,Sabang,Aceh,Sumatera,Darat,Kota Sabang
+port1337,Uleelheue,Aceh,Sumatera,Darat,Kota Banda Aceh
+port145,Benoa,Bali,Bali & Nusa Tenggara,Darat,Kota Denpasar
+port114,Banten,Banten,Jawa,Darat,Kota Cilegon (Pelabuhan Banten/Ciwandan)
+port731,Merak Mas Terminal,Banten,Jawa,Darat,Kota Cilegon (Merak)
+port1268,Tanjung Geren,Banten,Jawa,Darat,Kota Cilegon (Tanjung Gerem)
+port1271,Tanjung Sekong,Banten,Jawa,Darat,Kota Cilegon (Merak)
+port1061,Pulau Baai,Bengkulu,Sumatera,Darat,Kota Bengkulu
+port514,Tanjung Priok,DKI Jakarta,Jawa,Darat,Jakarta Utara
+port407,Gorontalo,Gorontalo,Sulawesi,Darat,Kota Gorontalo
+port246,Cirebon,Jawa Barat,Jawa,Darat,Kota Cirebon
+port894,PelabuhanRatuCoalPowerPlant,Jawa Barat,Jawa,Darat,Kab. Sukabumi (PLTU Palabuhanratu)
+port245,Cilacap,Jawa Tengah,Jawa,Darat,Kab. Cilacap
+port1179,Semarang,Jawa Tengah,Jawa,Darat,Kota Semarang (Tanjung Emas)
+port420,Gresik,Jawa Timur,Jawa,Darat,Kab. Gresik
+port893,Pelabuhan Tanjung Wangi,Jawa Timur,Jawa,Darat,Kab. Banyuwangi
+port1022,Probolinggo,Jawa Timur,Jawa,Darat,Kota Probolinggo
+port1237,Surabaya,Jawa Timur,Jawa,Darat,Kota Surabaya (Tanjung Perak)
+port1327,Tuban,Jawa Timur,Jawa,Darat,Kab. Tuban
+port2161,Kijing,Kalimantan Barat,Kalimantan,Darat,Kab. Mempawah (Terminal Kijing)
+port925,Pontianak,Kalimantan Barat,Kalimantan,Darat,Kota Pontianak
+port112,Banjarmasin,Kalimantan Selatan,Kalimantan,Darat,Kota Banjarmasin
+port2294,Bunati,Kalimantan Selatan,Kalimantan,Darat,Kab. Tanah Bumbu (Terminal Batu Bara Bunati)
+port595,Kota Baru,Kalimantan Selatan,Kalimantan,Darat,Kab. Kotabaru
+port1224,Stagen,Kalimantan Selatan,Kalimantan,Darat,Kab. Kotabaru (Stagen)
+port2346,Wahana Jetty,Kalimantan Selatan,Kalimantan,Darat,Kab. Tanah Bumbu (Satui - PT Wahana Baratama)
+port2447,Kumai,Kalimantan Tengah,Kalimantan,Darat,Kab. Kotawaringin Barat
+port1138,Sampit,Kalimantan Tengah,Kalimantan,Darat,Kab. Kotawaringin Timur
+port102,Balikpapan,Kalimantan Timur,Kalimantan,Darat,Kota Balikpapan
+port156,Bontang LNG Terminal,Kalimantan Timur,Kalimantan,Darat,Kota Bontang
+port2306,Jetty Coalindo,Kalimantan Timur,Kalimantan,Darat,Kab. Kutai Timur (PT Indexim Coalindo)
+port1137,Samarinda,Kalimantan Timur,Kalimantan,Darat,Kota Samarinda
+port1262,Tanah Merah,Kalimantan Timur,Kalimantan,Darat,Kab. Paser (IDTMH)
+port1272,Tanjung Redeb,Kalimantan Timur,Kalimantan,Darat,Kab. Berau
+port1270,Tanjung Sangata,Kalimantan Timur,Kalimantan,Darat,Kab. Kutai Timur (Sangatta)
+port651,Lingkas,Kalimantan Utara,Kalimantan,Darat,Kota Tarakan (Pelabuhan Malundung/Lingkas)
+port2461,Pulau Bunyu,Kalimantan Utara,Kalimantan,Darat,Kab. Bulungan (Pulau Bunyu)
+port2154,Muntok,Kepulauan Bangka Belitung,Sumatera,Darat,Kab. Bangka Barat
+port2153,Karimun,Kepulauan Riau,Sumatera,Darat,Kab. Karimun
+port2158,Pulau Sambu,Kepulauan Riau,Sumatera,Darat,Kota Batam (Terminal BBM Pulau Sambu)
+port1178,Sekupang,Kepulauan Riau,Sumatera,Darat,Kota Batam
+port1273,Tanjunguban,Kepulauan Riau,Sumatera,Darat,Kab. Bintan (Tanjung Uban)
+port881,Panjang,Lampung,Sumatera,Darat,Kota Bandar Lampung
+port42,"Ambon, Molucas",Maluku,Maluku,Darat,Kota Ambon
+port2160,Bula,Maluku,Maluku,Darat,Kab. Seram Bagian Timur
+port2474,Tual,Maluku,Maluku,Darat,Kota Tual
+port2472,Ternate,Maluku Utara,Maluku,Darat,Kota Ternate
+port44,Ampenan,Nusa Tenggara Barat,Bali & Nusa Tenggara,Darat,Kota Mataram - Pulau Lombok
+port1267,Tanjung Benete,Nusa Tenggara Barat,Bali & Nusa Tenggara,Darat,Kab. Sumbawa Barat
+port77,Atapupu,Nusa Tenggara Timur,Bali & Nusa Tenggara,Darat,Kab. Belu
+port325,Ende,Nusa Tenggara Timur,Bali & Nusa Tenggara,Darat,Kab. Ende - Flores
+port609,Kupang,Nusa Tenggara Timur,Bali & Nusa Tenggara,Darat,Kota Kupang
+port722,Maumere,Nusa Tenggara Timur,Bali & Nusa Tenggara,Darat,Kab. Sikka - Flores
+port1377,Waingapu,Nusa Tenggara Timur,Bali & Nusa Tenggara,Darat,Kab. Sumba Timur
+port2293,Biak,Papua,Papua,Darat,Kab. Biak Numfor
+port516,Jayapura,Papua,Papua,Darat,Kota Jayapura
+port614,LNG Tangguh,Papua Barat,Papua,Darat,Kab. Teluk Bintuni
+port696,Manokwari Road,Papua Barat,Papua,Darat,Kab. Manokwari
+port549,Kasim Terminal,Papua Barat Daya,Papua,Darat,Kab. Sorong (Kasim Marine Terminal)
+port1287,Tg. Sorong,Papua Barat Daya,Papua,Darat,Kota Sorong
+port732,Merauke,Papua Selatan,Papua,Darat,Kab. Merauke
+port41,Amamapare,Papua Tengah,Papua,Darat,Kab. Mimika (Pelabuhan Amamapare)
+port309,Dumai,Riau,Sumatera,Darat,Kota Dumai
+port2399,Futong,Riau,Sumatera,Darat,Kab. Siak (Buatan / Koto Gasib)
+port2155,Sungai Pakning,Riau,Sumatera,Darat,Kab. Bengkalis
+port1336,Makassar,Sulawesi Selatan,Sulawesi,Darat,Kota Makassar
+port869,PLTU Semen Tonasa,Sulawesi Selatan,Sulawesi,Darat,Kab. Pangkep (Biringkassi)
+port886,Parepare,Sulawesi Selatan,Sulawesi,Darat,Kota Parepare
+port297,Donggala,Sulawesi Tengah,Sulawesi,Darat,Kab. Donggala
+port2380,Donggi Senoro LNG Terminal,Sulawesi Tengah,Sulawesi,Darat,Kab. Banggai
+port496,Indonesia Morowali Industrial Park,Sulawesi Tengah,Sulawesi,Darat,Kab. Morowali (IMIP)
+port2163,Luwuk,Sulawesi Tengah,Sulawesi,Darat,Kab. Banggai
+port128,Baubau,Sulawesi Tenggara,Sulawesi,Darat,Kota Baubau - Pulau Buton
+port558,Kendari,Sulawesi Tenggara,Sulawesi,Darat,Kota Kendari
+port923,Pomalaa,Sulawesi Tenggara,Sulawesi,Darat,Kab. Kolaka
+port2162,Amurang,Sulawesi Utara,Sulawesi,Darat,Kab. Minahasa Selatan
+port151,Bitung,Sulawesi Utara,Sulawesi,Darat,Kota Bitung
+port2156,Padang,Sumatera Barat,Sumatera,Darat,Kota Padang
+port1281,Teluk Bayur,Sumatera Barat,Sumatera,Darat,Kota Padang (Teluk Bayur)
+port875,Palembang,Sumatera Selatan,Sumatera,Darat,Kota Palembang
+port139,Belawan,Sumatera Utara,Sumatera,Darat,Kota Medan
+port2159,Kuala Tanjung,Sumatera Utara,Sumatera,Darat,Kab. Batu Bara
+port1198,Sibolga,Sumatera Utara,Sumatera,Darat,Kota Sibolga
+fso86,Indonesia - Offshore Oil Terminal 1,Offshore / Lepas Pantai,Offshore,Offshore,Terminal minyak lepas pantai (FSO/FPSO)
+fso87,Indonesia - Offshore Oil Terminal 10,Offshore / Lepas Pantai,Offshore,Offshore,Terminal minyak lepas pantai (FSO/FPSO)
+fso88,Indonesia - Offshore Oil Terminal 11,Offshore / Lepas Pantai,Offshore,Offshore,Terminal minyak lepas pantai (FSO/FPSO)
+fso89,Indonesia - Offshore Oil Terminal 12,Offshore / Lepas Pantai,Offshore,Offshore,Terminal minyak lepas pantai (FSO/FPSO)
+fso90,Indonesia - Offshore Oil Terminal 13,Offshore / Lepas Pantai,Offshore,Offshore,Terminal minyak lepas pantai (FSO/FPSO)
+fso91,Indonesia - Offshore Oil Terminal 14,Offshore / Lepas Pantai,Offshore,Offshore,Terminal minyak lepas pantai (FSO/FPSO)
+fso92,Indonesia - Offshore Oil Terminal 15,Offshore / Lepas Pantai,Offshore,Offshore,Terminal minyak lepas pantai (FSO/FPSO)
+fso93,Indonesia - Offshore Oil Terminal 2,Offshore / Lepas Pantai,Offshore,Offshore,Terminal minyak lepas pantai (FSO/FPSO)
+fso94,Indonesia - Offshore Oil Terminal 3,Offshore / Lepas Pantai,Offshore,Offshore,Terminal minyak lepas pantai (FSO/FPSO)
+fso95,Indonesia - Offshore Oil Terminal 4,Offshore / Lepas Pantai,Offshore,Offshore,Terminal minyak lepas pantai (FSO/FPSO)
+fso96,Indonesia - Offshore Oil Terminal 5,Offshore / Lepas Pantai,Offshore,Offshore,Terminal minyak lepas pantai (FSO/FPSO)
+fso97,Indonesia - Offshore Oil Terminal 6,Offshore / Lepas Pantai,Offshore,Offshore,Terminal minyak lepas pantai (FSO/FPSO)
+fso98,Indonesia - Offshore Oil Terminal 7,Offshore / Lepas Pantai,Offshore,Offshore,Terminal minyak lepas pantai (FSO/FPSO)
+fso99,Indonesia - Offshore Oil Terminal 8,Offshore / Lepas Pantai,Offshore,Offshore,Terminal minyak lepas pantai (FSO/FPSO)
+fso100,Indonesia - Offshore Oil Terminal 9,Offshore / Lepas Pantai,Offshore,Offshore,Terminal minyak lepas pantai (FSO/FPSO)
