@@ -12,9 +12,10 @@ st.set_page_config(
 )
 
 # ---------------------------------------------------------------------------
-# Color Palette: "2 Dekat, 1 Kontras" (Royal Ocean Blue, Marine Teal, Coral)
+# Color Palette: "2 Dekat, 1 Kontras" (exact match to Power BI)
 # ---------------------------------------------------------------------------
 NAVY = "#0F2D5C"
+NAVY_BTN = "#1E3A6E"
 BLUE = "#1D4ED8"
 CYAN = "#0284C7"
 TEAL = "#0D9488"
@@ -50,7 +51,7 @@ ISLAND_COLORS = {
 }
 
 # ---------------------------------------------------------------------------
-# Custom CSS (matches Power BI layout cleanly & hides default Streamlit chrome)
+# Custom CSS — closely mirrors Power BI Desktop canvas styling
 # ---------------------------------------------------------------------------
 st.markdown(
     f"""
@@ -58,36 +59,36 @@ st.markdown(
         .stApp {{
             background-color: {BG};
             color: {TEXT};
+            font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
         }}
         .block-container {{
-            padding-top: 1rem;
+            padding-top: 2.8rem;
             padding-bottom: 1.5rem;
-            padding-left: 1.4rem;
-            padding-right: 1.4rem;
+            padding-left: 1.2rem;
+            padding-right: 1.2rem;
             max-width: 100%;
         }}
         header[data-testid="stHeader"] {{
-            background: transparent;
-            height: 0.5rem;
+            background: rgba(241, 245, 249, 0.9);
         }}
         #MainMenu, footer {{
             visibility: hidden;
         }}
-        .hero-banner {{
+        /* Hero banner container holding title (left) + Page Navigator (right) */
+        div[data-testid="stVerticalBlockBorderWrapper"].hero-wrap,
+        div.st-key-hero_banner {{
             background-color: {NAVY};
             border: 2px solid {TEAL};
-            border-radius: 12px;
-            padding: 16px 24px;
-            margin-bottom: 12px;
-            display: flex;
-            flex-wrap: wrap;
+            border-radius: 10px;
+            padding: 10px 18px;
+            margin-bottom: 10px;
+        }}
+        div.st-key-hero_banner [data-testid="stHorizontalBlock"] {{
             align-items: center;
-            justify-content: space-between;
-            gap: 12px;
         }}
         .hero-title {{
             color: #FFFFFF;
-            font-size: 1.32rem;
+            font-size: clamp(0.95rem, 1.3vw, 1.32rem);
             font-weight: 700;
             letter-spacing: 0.01em;
             margin: 0;
@@ -95,95 +96,172 @@ st.markdown(
         }}
         .hero-sub {{
             color: #CBD5E1;
-            font-size: 0.85rem;
-            margin: 4px 0 0 0;
+            font-size: clamp(0.72rem, 0.85vw, 0.84rem);
+            margin: 3px 0 0 0;
         }}
+        /* Page Navigator pills inside dark navy banner */
+        div.st-key-hero_banner div[data-testid="stRadio"] > div {{
+            flex-direction: row;
+            justify-content: flex-end;
+            gap: 8px;
+            flex-wrap: nowrap;
+        }}
+        div.st-key-hero_banner div[data-testid="stRadio"] label {{
+            background: {NAVY_BTN};
+            border: 1px solid #3B5998;
+            border-radius: 7px;
+            padding: 6px 12px;
+            margin: 0;
+            cursor: pointer;
+            text-align: center;
+            min-width: 96px;
+            transition: all 0.15s ease;
+        }}
+        div.st-key-hero_banner div[data-testid="stRadio"] label p {{
+            color: #E2E8F0 !important;
+            font-size: 0.78rem !important;
+            font-weight: 600 !important;
+            line-height: 1.2 !important;
+            white-space: nowrap;
+        }}
+        div.st-key-hero_banner div[data-testid="stRadio"] label:hover {{
+            background: #2563EB;
+        }}
+        div.st-key-hero_banner div[data-testid="stRadio"] label:has(input:checked) {{
+            background: {TEAL};
+            border: 1.5px solid #2DD4BF;
+        }}
+        div.st-key-hero_banner div[data-testid="stRadio"] label:has(input:checked) p {{
+            color: #FFFFFF !important;
+            font-weight: 700 !important;
+        }}
+        /* Hide radio circle dot completely */
+        div.st-key-hero_banner div[data-testid="stRadio"] label > div:first-child {{
+            display: none !important;
+        }}
+        /* KPI cards — strict equal height, no mid-number wrapping, no overflow */
         .kpi-card {{
             background: {CARD_BG};
             border: 1px solid {BORDER};
             border-radius: 10px;
-            padding: 12px 16px;
+            padding: 12px 14px;
             box-shadow: 0 1px 3px rgba(15, 23, 42, 0.06);
             margin-bottom: 10px;
-            min-height: 86px;
+            height: 92px;
             display: flex;
             flex-direction: column;
             justify-content: center;
+            overflow: hidden;
+            box-sizing: border-box;
         }}
         .kpi-label {{
-            font-size: 0.78rem;
+            font-size: clamp(0.68rem, 0.78vw, 0.79rem);
             color: #475569;
             font-weight: 500;
             margin-bottom: 4px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
         }}
         .kpi-value {{
-            font-size: 1.55rem;
+            font-size: clamp(1.05rem, 1.5vw, 1.6rem);
             font-weight: 700;
             line-height: 1.15;
+            white-space: nowrap;
         }}
         .kpi-row-pair {{
             display: flex;
             align-items: flex-end;
             justify-content: space-between;
-            gap: 12px;
+            gap: 6px;
+            min-width: 0;
+        }}
+        .kpi-pair-col {{
+            min-width: 0;
+            flex: 1 1 auto;
         }}
         .kpi-sub-val {{
-            font-size: 1.15rem;
+            font-size: clamp(0.88rem, 1.18vw, 1.25rem);
             font-weight: 700;
             line-height: 1.15;
+            white-space: nowrap;
         }}
+        /* Chart containers */
         .chart-title {{
-            font-size: 0.98rem;
+            font-size: clamp(0.86rem, 0.96vw, 1.0rem);
             font-weight: 700;
             color: {TEXT};
             margin: 0 0 2px 0;
         }}
         .chart-sub {{
-            font-size: 0.78rem;
+            font-size: 0.76rem;
             color: {MUTED};
-            margin: 0 0 8px 0;
+            margin: 0 0 6px 0;
         }}
         div[data-testid="stVerticalBlockBorderWrapper"] {{
             background: {CARD_BG};
             border: 1px solid {BORDER};
             border-radius: 10px;
-            padding: 12px 16px 8px 16px;
+            padding: 12px 14px 8px 14px;
             box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05);
         }}
-        div[data-testid="stRadio"] > div {{
-            flex-direction: row;
-            gap: 8px;
-            flex-wrap: wrap;
-        }}
-        div[data-testid="stRadio"] label {{
-            background: {CARD_BG};
-            border: 1px solid {BORDER};
-            border-radius: 8px;
-            padding: 6px 14px;
-            font-weight: 600;
-            font-size: 0.85rem;
-            cursor: pointer;
-            transition: all 0.15s ease;
-        }}
-        div[data-testid="stRadio"] label:has(input:checked) {{
-            background: {TEAL};
-            border-color: {TEAL};
-            color: #FFFFFF;
-        }}
-        div[data-testid="stRadio"] label:has(input:checked) p {{
-            color: #FFFFFF !important;
-        }}
-        div[data-testid="stRadio"] input {{
-            display: none;
-        }}
+        /* Filter slicer cards */
         .stMultiSelect label p {{
-            font-size: 0.82rem;
-            font-weight: 700;
-            color: {NAVY};
+            font-size: 0.80rem !important;
+            font-weight: 700 !important;
+            color: {NAVY} !important;
         }}
         div[data-testid="stMultiSelect"] > div {{
             background-color: {CARD_BG};
             border-radius: 8px;
+        }}
+        /* Power BI style navy-header table (Page 2 Summary Matrix) */
+        table.pbi-table {{
+            width: 100%;
+            border-collapse: collapse;
+            font-size: clamp(0.74rem, 0.84vw, 0.88rem);
+            margin-top: 8px;
+        }}
+        table.pbi-table th {{
+            background-color: {NAVY};
+            color: #FFFFFF;
+            font-weight: 700;
+            padding: 9px 10px;
+            text-align: right;
+            white-space: nowrap;
+        }}
+        table.pbi-table th:first-child {{
+            text-align: left;
+        }}
+        table.pbi-table td {{
+            padding: 9px 10px;
+            border-bottom: 1px solid #E2E8F0;
+            text-align: right;
+            white-space: nowrap;
+            color: {TEXT};
+        }}
+        table.pbi-table td:first-child {{
+            text-align: left;
+            font-weight: 500;
+        }}
+        table.pbi-table tr.total-row td {{
+            background-color: #E2E8F0;
+            font-weight: 700;
+            border-top: 2px solid {NAVY};
+            border-bottom: none;
+        }}
+        table.pbi-table td.neg {{
+            color: {RED};
+            font-weight: 600;
+        }}
+        table.pbi-table td.pos {{
+            color: {TEAL};
+            font-weight: 600;
+        }}
+        .pbi-table-wrap {{
+            width: 100%;
+            overflow-x: auto;
+            min-height: 292px;
         }}
     </style>
     """,
@@ -192,7 +270,7 @@ st.markdown(
 
 
 # ---------------------------------------------------------------------------
-# Data Loading (Cached in memory from Zstd-compressed Parquet)
+# Data Loading (Cached from Zstd-compressed Parquet)
 # ---------------------------------------------------------------------------
 @st.cache_data(show_spinner=False)
 def load_data():
@@ -205,18 +283,19 @@ def load_data():
     fact["Status_Tahun"] = fact["Year"].apply(
         lambda y: "2026 (YTD s.d. 20 Nov)" if y == 2026 else str(y)
     )
+    fact["Status_Label"] = fact["Year"].apply(
+        lambda y: "2026<br>(YTD s.d. 20 Nov)" if y == 2026 else str(y)
+    )
     fact["Quarter"] = fact["Year"].astype(str) + " Q" + fact["Date"].dt.quarter.astype(str)
     fact["Year_Month"] = fact["Date"].dt.strftime("%Y-%m")
     fact["Total_Ton"] = fact["Export_Ton"] + fact["Import_Ton"]
 
-    # Join small dimension columns once (101 rows -> instant merge!)
     df = fact.merge(
         dim_port[["portid", "portname", "Provinsi", "Pulau", "Tipe_Lokasi"]],
         on="portid",
         how="left",
     )
 
-    # Full calendar months per Status_Tahun (95 months total: 12*7 + 11 in 2026)
     all_dates = pd.date_range("2019-01-01", "2026-11-20", freq="D")
     dim_date = pd.DataFrame({"Date": all_dates})
     dim_date["Year"] = dim_date["Date"].dt.year
@@ -233,9 +312,9 @@ df_all, dim_port, months_per_status, status_order = load_data()
 
 
 # ---------------------------------------------------------------------------
-# Formatting Helpers
+# Formatting Helpers (always bn / M / K — NEVER SI "G"!)
 # ---------------------------------------------------------------------------
-def fmt_short(val: float, dec: int = 2) -> str:
+def fmt_pbi(val: float, dec: int = 2) -> str:
     sign = "-" if val < 0 else ""
     av = abs(val)
     if av >= 1e9:
@@ -243,8 +322,12 @@ def fmt_short(val: float, dec: int = 2) -> str:
     if av >= 1e6:
         return f"{sign}{av / 1e6:.{dec}f}M"
     if av >= 1e3:
-        return f"{sign}{av / 1e3:.1f}K"
+        return f"{sign}{av / 1e3:.0f}K"
     return f"{sign}{av:,.0f}"
+
+
+def fmt_bn_axis(val: float, dec: int = 2) -> str:
+    return f"{val / 1e9:.{dec}f}bn"
 
 
 def fmt_millions(val: float) -> str:
@@ -255,11 +338,27 @@ def fmt_int(val: float) -> str:
     return f"{int(round(val)):,}"
 
 
+def fmt_axis_ticks_bn(max_val: float, step: float):
+    """Return explicit tickvals & ticktext in Power BI 'bn' format (never 'G')."""
+    if max_val <= 0:
+        return [0], ["0.0bn"]
+    vals = []
+    v = 0.0
+    while v <= max_val + step * 0.6:
+        vals.append(v)
+        v += step
+    if step >= 1e9:
+        txt = [f"{x / 1e9:.0f}bn" for x in vals]
+    else:
+        txt = [f"{x / 1e9:.1f}bn" for x in vals]
+    return vals, txt
+
+
 def render_kpi(label: str, value: str, accent: str):
     st.markdown(
         f"""
         <div class="kpi-card" style="border-left: 5px solid {accent};">
-            <div class="kpi-label">{label}</div>
+            <div class="kpi-label" title="{label}">{label}</div>
             <div class="kpi-value" style="color: {accent};">{value}</div>
         </div>
         """,
@@ -272,11 +371,11 @@ def render_cargo_kpi(name: str, vol_str: str, share_str: str, accent: str):
         f"""
         <div class="kpi-card" style="border-left: 5px solid {accent};">
             <div class="kpi-row-pair">
-                <div>
+                <div class="kpi-pair-col">
                     <div class="kpi-label">{name} (Ton)</div>
                     <div class="kpi-sub-val" style="color: {accent};">{vol_str}</div>
                 </div>
-                <div style="text-align: right;">
+                <div class="kpi-pair-col" style="text-align: right;">
                     <div class="kpi-label">Porsi</div>
                     <div class="kpi-sub-val" style="color: {accent};">{share_str}</div>
                 </div>
@@ -297,10 +396,10 @@ def style_balance_col(val):
     return ""
 
 
-def base_layout(height: int = 330, margin=None, show_legend: bool = True):
+def base_layout(height: int = 315, margin=None, show_legend: bool = True):
     return dict(
         height=height,
-        margin=margin or dict(l=12, r=12, t=28, b=16),
+        margin=margin or dict(l=10, r=10, t=26, b=16),
         paper_bgcolor="rgba(0,0,0,0)",
         plot_bgcolor="rgba(0,0,0,0)",
         font=dict(family="Segoe UI, sans-serif", color=TEXT, size=11),
@@ -312,14 +411,14 @@ def base_layout(height: int = 330, margin=None, show_legend: bool = True):
             xanchor="left",
             x=0,
             title_text="",
-            font=dict(size=11),
+            font=dict(size=10.5),
         ),
         hoverlabel=dict(bgcolor="#FFFFFF", font_size=12, bordercolor=BORDER),
     )
 
 
 # ---------------------------------------------------------------------------
-# Synchronized Global State (Page + 4 Filters)
+# Synchronized Header Banner + Page Navigator + 4 Global Filters
 # ---------------------------------------------------------------------------
 PAGE_SUBTITLES = {
     "Hal. 1: Ringkasan": "Ringkasan Eksekutif & Tren  |  IMF PortWatch (101 Pelabuhan, 1 Jan 2019 – 20 Nov 2026)",
@@ -330,57 +429,45 @@ PAGE_SUBTITLES = {
 if "page" not in st.session_state:
     st.session_state["page"] = "Hal. 1: Ringkasan"
 
-st.markdown(
-    f"""
-    <div class="hero-banner">
-        <div>
+with st.container(key="hero_banner"):
+    hc_left, hc_right = st.columns([1.85, 1.15])
+    with hc_left:
+        st.markdown(
+            f"""
             <p class="hero-title">DASHBOARD AKTIVITAS EKSPOR-IMPOR PELABUHAN INDONESIA</p>
             <p class="hero-sub">{PAGE_SUBTITLES[st.session_state['page']]}</p>
-        </div>
-    </div>
-    """,
-    unsafe_allow_html=True,
-)
+            """,
+            unsafe_allow_html=True,
+        )
+    with hc_right:
+        page = st.radio(
+            "Navigasi Halaman",
+            options=list(PAGE_SUBTITLES.keys()),
+            key="page",
+            horizontal=True,
+            label_visibility="collapsed",
+        )
 
-nav_col, reset_col = st.columns([5, 1])
-with nav_col:
-    page = st.radio(
-        "Navigasi Halaman",
-        options=list(PAGE_SUBTITLES.keys()),
-        key="page",
-        horizontal=True,
-        label_visibility="collapsed",
-    )
-
-# Initialize filter keys once so switching pages preserves selections
+# Persist filter keys across pages
 for fk in ("f_tahun", "f_muatan", "f_lokasi", "f_provinsi"):
     if fk not in st.session_state:
         st.session_state[fk] = []
 
-with reset_col:
-    has_filter = any(st.session_state[k] for k in ("f_tahun", "f_muatan", "f_lokasi", "f_provinsi"))
-    if has_filter:
-        if st.button("Reset Filter", width="stretch"):
-            for fk in ("f_tahun", "f_muatan", "f_lokasi", "f_provinsi"):
-                st.session_state[fk] = []
-            st.rerun()
-
-# 4 Synchronized Horizontal Filters
 fc1, fc2, fc3, fc4 = st.columns(4)
 with fc1:
-    sel_tahun = st.multiselect("Periode Tahun", status_order, key="f_tahun", placeholder="Semua Tahun")
+    sel_tahun = st.multiselect("Periode Tahun", status_order, key="f_tahun", placeholder="All")
 with fc2:
-    sel_muatan = st.multiselect("Jenis Muatan", CARGO_ORDER, key="f_muatan", placeholder="Semua Muatan")
+    sel_muatan = st.multiselect("Jenis Muatan", CARGO_ORDER, key="f_muatan", placeholder="All")
 with fc3:
     sel_lokasi = st.multiselect(
-        "Tipe Lokasi", sorted(dim_port["Tipe_Lokasi"].unique()), key="f_lokasi", placeholder="Darat & Offshore"
+        "Tipe Lokasi", sorted(dim_port["Tipe_Lokasi"].unique()), key="f_lokasi", placeholder="All"
     )
 with fc4:
     sel_prov = st.multiselect(
-        "Provinsi / Wilayah", sorted(dim_port["Provinsi"].unique()), key="f_provinsi", placeholder="Semua Provinsi"
+        "Provinsi / Wilayah", sorted(dim_port["Provinsi"].unique()), key="f_provinsi", placeholder="All"
     )
 
-# Apply filters
+# Apply synchronized filters
 df = df_all
 dim_f = dim_port
 if sel_tahun:
@@ -418,20 +505,20 @@ if page == "Hal. 1: Ringkasan":
     with k1:
         render_kpi("Total Port Calls", fmt_int(total_calls), NAVY)
     with k2:
-        render_kpi("Total Export (Ton)", fmt_short(total_exp), BLUE)
+        render_kpi("Total Export (Ton)", fmt_pbi(total_exp), BLUE)
     with k3:
-        render_kpi("Total Import (Ton)", fmt_short(total_imp), CORAL)
+        render_kpi("Total Import (Ton)", fmt_pbi(total_imp), CORAL)
     with k4:
-        render_kpi("Total Volume (Ton)", fmt_short(total_vol), TEAL)
+        render_kpi("Total Volume (Ton)", fmt_pbi(total_vol), TEAL)
     with k5:
-        render_kpi("Neraca Volume (Ton)", fmt_short(neraca), TEAL if neraca >= 0 else RED)
+        render_kpi("Neraca Volume (Ton)", fmt_pbi(neraca), TEAL if neraca >= 0 else RED)
     with k6:
-        render_kpi("Rata-rata Volume Bulanan (Ton)", fmt_short(avg_monthly), CYAN)
+        render_kpi("Rata-rata Volume Bulanan (Ton)", fmt_pbi(avg_monthly), CYAN)
 
-    r1c1, r1c2 = st.columns([2, 1])
+    r1c1, r1c2 = st.columns([1.95, 1])
     with r1c1:
         with st.container(border=True):
-            hc1, hc2 = st.columns([3, 1.3])
+            hc1, hc2 = st.columns([3.2, 1.0])
             with hc1:
                 st.markdown('<p class="chart-title">Tren Ekspor vs Impor</p>', unsafe_allow_html=True)
                 st.markdown('<p class="chart-sub">Catatan: data 2026 YTD s.d. 20 Nov</p>', unsafe_allow_html=True)
@@ -449,64 +536,96 @@ if page == "Hal. 1: Ringkasan":
                 .reset_index()
                 .sort_values(gcol)
             )
+            if grain == "Tahun":
+                trend["XLabel"] = trend["Status_Tahun"].str.replace(" (YTD s.d. 20 Nov)", "<br>(YTD s.d. 20 Nov)", regex=False)
+                # Use Power BI's exact bn format for full years (0.36bn, 0.52bn, 0.38bn)
+                exp_txt = [fmt_bn_axis(v) if v >= 1e8 else fmt_pbi(v) for v in trend["Export_Ton"]]
+                imp_txt = [fmt_bn_axis(v) if v >= 1e8 else fmt_pbi(v) for v in trend["Import_Ton"]]
+            else:
+                trend["XLabel"] = trend[gcol]
+                exp_txt = None
+                imp_txt = None
+
+            x_cats = trend["XLabel"].tolist()
             fig_line = go.Figure()
             fig_line.add_trace(
                 go.Scatter(
-                    x=trend[gcol],
+                    x=x_cats,
                     y=trend["Export_Ton"],
                     name="Total Export (Ton)",
                     mode="lines+markers+text" if grain == "Tahun" else "lines+markers",
-                    text=[fmt_short(v) for v in trend["Export_Ton"]] if grain == "Tahun" else None,
+                    text=exp_txt,
                     textposition="top center",
                     textfont=dict(size=10, color=TEXT),
-                    line=dict(color=BLUE, width=3),
+                    line=dict(color=BLUE, width=3, shape="spline" if grain == "Tahun" else "linear"),
                     marker=dict(size=7 if grain == "Tahun" else 4, color=BLUE),
                     hovertemplate="%{x}<br>Ekspor: %{y:,.0f} ton<extra></extra>",
                 )
             )
             fig_line.add_trace(
                 go.Scatter(
-                    x=trend[gcol],
+                    x=x_cats,
                     y=trend["Import_Ton"],
                     name="Total Import (Ton)",
                     mode="lines+markers+text" if grain == "Tahun" else "lines+markers",
-                    text=[fmt_short(v) for v in trend["Import_Ton"]] if grain == "Tahun" else None,
+                    text=imp_txt,
                     textposition="bottom center",
                     textfont=dict(size=10, color=TEXT),
-                    line=dict(color=CORAL, width=3),
+                    line=dict(color=CORAL, width=3, shape="spline" if grain == "Tahun" else "linear"),
                     marker=dict(size=7 if grain == "Tahun" else 4, color=CORAL),
                     hovertemplate="%{x}<br>Impor: %{y:,.0f} ton<extra></extra>",
                 )
             )
-            fig_line.update_layout(**base_layout(height=305))
-            fig_line.update_yaxes(tickformat=".2s", gridcolor="#E2E8F0", title="")
-            fig_line.update_xaxes(title="", tickangle=-30 if grain != "Tahun" else 0)
+            ymax = max(trend["Export_Ton"].max(), trend["Import_Ton"].max()) * 1.22
+            ymin = max(0, trend["Import_Ton"].min() * 0.55)
+            tv, tt = fmt_axis_ticks_bn(ymax, 0.2e9 if ymax >= 0.35e9 else 0.1e9)
+            fig_line.update_layout(**base_layout(height=305, margin=dict(l=12, r=16, t=28, b=20)))
+            fig_line.update_xaxes(
+                type="category",
+                categoryorder="array",
+                categoryarray=x_cats,
+                title="",
+                tickangle=-25 if grain != "Tahun" else 0,
+            )
+            fig_line.update_yaxes(
+                tickvals=tv,
+                ticktext=tt,
+                range=[ymin, ymax],
+                gridcolor="#E2E8F0",
+                title="",
+            )
             st.plotly_chart(fig_line, width="stretch", config={"displayModeBar": False})
 
     with r1c2:
         with st.container(border=True):
             st.markdown('<p class="chart-title">Proporsi Ekspor vs Impor</p>', unsafe_allow_html=True)
             st.markdown('<p class="chart-sub">&nbsp;</p>', unsafe_allow_html=True)
+            exp_lbl = fmt_pbi(total_exp)
+            imp_lbl = fmt_pbi(total_imp)
             fig_pie = go.Figure(
                 go.Pie(
                     labels=["Ekspor (Ton)", "Impor (Ton)"],
                     values=[total_exp, total_imp],
+                    sort=False,
+                    rotation=0,
                     marker=dict(colors=[BLUE, CORAL], line=dict(color="#FFFFFF", width=2)),
-                    textinfo="text+percent",
-                    text=[fmt_short(total_exp), fmt_short(total_imp)],
-                    textposition="outside",
-                    hovertemplate="%{label}<br>%{value:,.0f} ton (%{percent})<extra></extra>",
+                    text=[exp_lbl, imp_lbl],
+                    texttemplate="<b>%{text}</b><br>(%{percent:.2%})",
+                    textposition="inside",
+                    insidetextorientation="horizontal",
+                    textfont=dict(color="#FFFFFF", size=11.5),
+                    hovertemplate="%{label}<br>%{value:,.0f} ton (%{percent:.2%})<extra></extra>",
                 )
             )
             fig_pie.update_layout(
-                **base_layout(height=320, margin=dict(l=16, r=16, t=24, b=36)),
+                **base_layout(height=305, margin=dict(l=16, r=16, t=12, b=34)),
             )
             fig_pie.update_layout(
-                legend=dict(orientation="h", yanchor="top", y=-0.05, xanchor="center", x=0.5)
+                legend=dict(orientation="h", yanchor="top", y=-0.02, xanchor="center", x=0.5)
             )
             st.plotly_chart(fig_pie, width="stretch", config={"displayModeBar": False})
 
-    r2c1, r2c2 = st.columns([1, 1.08])
+    r2c1, r2c2 = st.columns([0.96, 1.04])
     with r2c1:
         with st.container(border=True):
             st.markdown('<p class="chart-title">Top 5 Provinsi Berdasarkan Total Volume</p>', unsafe_allow_html=True)
@@ -517,21 +636,25 @@ if page == "Hal. 1: Ringkasan":
                 .sort_values(ascending=True)
                 .reset_index()
             )
+            # Use bn for Top 5 if >= 100M (matching Power BI: 1.16bn, 0.99bn, 0.45bn, 0.41bn, 0.30bn)
+            top5_labels = [fmt_bn_axis(v) if v >= 1e8 else fmt_pbi(v) for v in top5["Total_Ton"]]
             fig_top5 = go.Figure(
                 go.Bar(
                     x=top5["Total_Ton"],
                     y=top5["Provinsi"],
                     orientation="h",
                     marker_color=TEAL,
-                    text=[fmt_short(v) for v in top5["Total_Ton"]],
+                    width=0.55,
+                    text=top5_labels,
                     textposition="outside",
+                    textfont=dict(size=10.5, color=TEXT),
                     cliponaxis=False,
                     hovertemplate="%{y}<br>Total Volume: %{x:,.0f} ton<extra></extra>",
                 )
             )
-            fig_top5.update_layout(**base_layout(height=300, show_legend=False, margin=dict(l=8, r=52, t=12, b=12)))
-            fig_top5.update_xaxes(visible=False)
-            fig_top5.update_yaxes(title="")
+            fig_top5.update_layout(**base_layout(height=305, show_legend=False, margin=dict(l=6, r=58, t=16, b=12)))
+            fig_top5.update_xaxes(visible=False, range=[0, top5["Total_Ton"].max() * 1.18])
+            fig_top5.update_yaxes(title="", automargin=True)
             st.plotly_chart(fig_top5, width="stretch", config={"displayModeBar": False})
 
     with r2c2:
@@ -546,51 +669,62 @@ if page == "Hal. 1: Ringkasan":
                 .reset_index()
                 .sort_values("Status_Tahun")
             )
+            combo["XLabel"] = combo["Status_Tahun"].str.replace(" (YTD s.d. 20 Nov)", "<br>(YTD s.d. 20 Nov)", regex=False)
             combo["Avg_Monthly"] = combo.apply(
                 lambda r: r["Total_Ton"] / max(months_per_status[r["Status_Tahun"]], 1), axis=1
             )
+            xc = combo["XLabel"].tolist()
             fig_cb = go.Figure()
             fig_cb.add_trace(
                 go.Bar(
-                    x=combo["Status_Tahun"],
+                    x=xc,
                     y=combo["Port_Calls"],
                     name="Total Port Calls",
                     marker_color=BLUE,
-                    text=[fmt_short(v) for v in combo["Port_Calls"]],
+                    width=0.58,
+                    text=[f"{v / 1000:.0f}K" for v in combo["Port_Calls"]],
                     textposition="inside",
                     insidetextanchor="start",
-                    textfont=dict(color="#FFFFFF", size=10),
+                    textfont=dict(color="#FFFFFF", size=9.5),
                     yaxis="y",
                     hovertemplate="%{x}<br>Port Calls: %{y:,.0f}<extra></extra>",
                 )
             )
             fig_cb.add_trace(
                 go.Scatter(
-                    x=combo["Status_Tahun"],
+                    x=xc,
                     y=combo["Avg_Monthly"],
                     name="Rata-rata Volume Bulanan (Ton)",
                     mode="lines+markers+text",
-                    text=[fmt_short(v, 0) for v in combo["Avg_Monthly"]],
+                    text=[f"{v / 1e6:.0f}M" for v in combo["Avg_Monthly"]],
                     textposition="top center",
-                    textfont=dict(color=TEXT, size=10),
-                    line=dict(color=CORAL, width=3),
-                    marker=dict(size=7, color=CORAL),
+                    textfont=dict(color=TEXT, size=9.5),
+                    line=dict(color=CORAL, width=3, shape="spline"),
+                    marker=dict(size=6, color=CORAL),
                     yaxis="y2",
                     hovertemplate="%{x}<br>Rata-rata/Bln: %{y:,.0f} ton<extra></extra>",
                 )
             )
             fig_cb.update_layout(
-                **base_layout(height=300, margin=dict(l=12, r=12, t=28, b=16)),
-                yaxis=dict(tickformat=".2s", gridcolor="#E2E8F0", title=""),
+                **base_layout(height=305, margin=dict(l=12, r=12, t=28, b=20)),
+                yaxis=dict(
+                    tickvals=[0, 20000, 40000, 60000, 80000],
+                    ticktext=["0K", "20K", "40K", "60K", "80K"],
+                    range=[0, max(combo["Port_Calls"].max() * 1.15, 85000)],
+                    gridcolor="#E2E8F0",
+                    title="",
+                ),
                 yaxis2=dict(
                     overlaying="y",
                     side="right",
-                    tickformat=".2s",
+                    tickvals=[40e6, 50e6, 60e6, 70e6],
+                    ticktext=["40M", "50M", "60M", "70M"],
+                    range=[38e6, max(combo["Avg_Monthly"].max() * 1.18, 68e6)],
                     showgrid=False,
                     title="",
-                    range=[combo["Avg_Monthly"].min() * 0.85, combo["Avg_Monthly"].max() * 1.15],
                 ),
             )
+            fig_cb.update_xaxes(type="category", categoryorder="array", categoryarray=xc, title="")
             st.plotly_chart(fig_cb, width="stretch", config={"displayModeBar": False})
 
 
@@ -620,7 +754,7 @@ elif page == "Hal. 2: Muatan":
         with col_box:
             render_cargo_kpi(
                 cname,
-                fmt_short(row["Total_Ton"]),
+                fmt_pbi(row["Total_Ton"]),
                 f"{row['Share']:.2f}%",
                 CARGO_COLORS[cname],
             )
@@ -642,6 +776,7 @@ elif page == "Hal. 2: Muatan":
                     marker_color=BLUE,
                     text=[fmt_millions(v) for v in cg_agg["Export_Ton"]],
                     textposition="outside",
+                    textfont=dict(size=9, color=TEXT),
                     cliponaxis=False,
                     hovertemplate="%{x}<br>Ekspor: %{y:,.0f} ton<extra></extra>",
                 )
@@ -654,12 +789,20 @@ elif page == "Hal. 2: Muatan":
                     marker_color=CORAL,
                     text=[fmt_millions(v) for v in cg_agg["Import_Ton"]],
                     textposition="outside",
+                    textfont=dict(size=9, color=TEXT),
                     cliponaxis=False,
                     hovertemplate="%{x}<br>Impor: %{y:,.0f} ton<extra></extra>",
                 )
             )
-            fig_cc.update_layout(barmode="group", **base_layout(height=305))
-            fig_cc.update_yaxes(tickformat=".2s", gridcolor="#E2E8F0", title="")
+            max_cc = max(cg_agg["Export_Ton"].max(), cg_agg["Import_Ton"].max())
+            tv_cc, tt_cc = fmt_axis_ticks_bn(max_cc * 1.15, 1e9 if max_cc >= 1.5e9 else 0.5e9)
+            fig_cc.update_layout(
+                barmode="group",
+                bargap=0.26,
+                bargroupgap=0.14,
+                **base_layout(height=305, margin=dict(l=12, r=12, t=28, b=16)),
+            )
+            fig_cc.update_yaxes(tickvals=tv_cc, ticktext=tt_cc, range=[0, max_cc * 1.2], gridcolor="#E2E8F0", title="")
             st.plotly_chart(fig_cc, width="stretch", config={"displayModeBar": False})
 
     with r1c2:
@@ -688,9 +831,9 @@ elif page == "Hal. 2: Muatan":
                         mode="markers+text",
                         text=[cn],
                         textposition=text_pos.get(cn, "top center"),
-                        textfont=dict(size=10, color=TEXT),
+                        textfont=dict(size=9.5, color=TEXT),
                         marker=dict(
-                            size=max(10, (r["Total_Ton"] / max(sc["Total_Ton"].max(), 1)) * 46),
+                            size=max(10, (r["Total_Ton"] / max(sc["Total_Ton"].max(), 1)) * 44),
                             color=CARGO_COLORS[cn],
                             line=dict(color="#FFFFFF", width=1.5),
                         ),
@@ -702,9 +845,23 @@ elif page == "Hal. 2: Muatan":
                         ),
                     )
                 )
-            fig_sc.update_layout(**base_layout(height=305))
-            fig_sc.update_xaxes(title="Total Port Calls", tickformat=".2s", gridcolor="#E2E8F0")
-            fig_sc.update_yaxes(title="Total Volume (Ton)", tickformat=".2s", gridcolor="#E2E8F0")
+            max_sy = sc["Total_Ton"].max()
+            tv_sy, tt_sy = fmt_axis_ticks_bn(max_sy * 1.12, 1e9 if max_sy >= 1.5e9 else 0.5e9)
+            fig_sc.update_layout(**base_layout(height=305, margin=dict(l=12, r=16, t=28, b=16)))
+            fig_sc.update_xaxes(
+                title="Total Port Calls",
+                tickvals=[0, 50000, 100000, 150000, 200000],
+                ticktext=["0K", "50K", "100K", "150K", "200K"],
+                range=[0, max(sc["Port_Calls"].max() * 1.14, 215000)],
+                gridcolor="#E2E8F0",
+            )
+            fig_sc.update_yaxes(
+                title="Total Volume (Ton)",
+                tickvals=tv_sy,
+                ticktext=tt_sy,
+                range=[-max_sy * 0.12, max_sy * 1.2],
+                gridcolor="#E2E8F0",
+            )
             st.plotly_chart(fig_sc, width="stretch", config={"displayModeBar": False})
 
     r2c1, r2c2 = st.columns(2)
@@ -722,58 +879,92 @@ elif page == "Hal. 2: Muatan":
             )
             yr_tot = st_yr.groupby("Status_Tahun")["Total_Ton"].transform("sum")
             st_yr["Pct"] = st_yr["Total_Ton"] / yr_tot * 100
+            st_yr["XLabel"] = st_yr["Status_Tahun"].str.replace(" (YTD s.d. 20 Nov)", "<br>(YTD s.d. 20 Nov)", regex=False)
+            x_yr_order = [s.replace(" (YTD s.d. 20 Nov)", "<br>(YTD s.d. 20 Nov)") for s in sorted(st_yr["Status_Tahun"].unique())]
+            # Stack order matching Power BI bottom-to-top: Container, Dry Bulk, General Cargo, Ro-Ro, Tanker
+            stack_order = ["Container", "Dry Bulk", "General Cargo", "Ro-Ro", "Tanker"]
             fig_100 = go.Figure()
-            for cn in CARGO_ORDER:
+            for cn in stack_order:
                 sub = st_yr[st_yr["Jenis_Muatan"] == cn].sort_values("Status_Tahun")
                 if sub.empty:
                     continue
                 fig_100.add_trace(
                     go.Bar(
-                        x=sub["Status_Tahun"],
+                        x=sub["XLabel"],
                         y=sub["Pct"],
                         name=cn,
                         marker_color=CARGO_COLORS[cn],
-                        text=[f"{v:.1f}%" if v >= 6.5 else "" for v in sub["Pct"]],
+                        marker_line=dict(color="#FFFFFF", width=0.8),
+                        text=[f"{v:.2f}%" if v >= 6.8 else "" for v in sub["Pct"]],
                         textposition="inside",
-                        textfont=dict(color="#FFFFFF", size=9),
+                        insidetextanchor="middle",
+                        textfont=dict(color="#FFFFFF", size=8.5),
                         hovertemplate=f"{cn}<br>%{{x}}: %{{y:.2f}}%<extra></extra>",
                     )
                 )
-            fig_100.update_layout(barmode="stack", **base_layout(height=305))
-            fig_100.update_yaxes(range=[0, 100], ticksuffix="%", gridcolor="#E2E8F0", title="")
+            fig_100.update_layout(barmode="stack", bargap=0.32, **base_layout(height=305, margin=dict(l=12, r=12, t=28, b=20)))
+            fig_100.update_xaxes(type="category", categoryorder="array", categoryarray=x_yr_order, title="")
+            fig_100.update_yaxes(
+                tickvals=[0, 50, 100],
+                ticktext=["0%", "50%", "100%"],
+                range=[0, 101],
+                gridcolor="#E2E8F0",
+                title="",
+            )
             st.plotly_chart(fig_100, width="stretch", config={"displayModeBar": False})
 
     with r2c2:
         with st.container(border=True):
             st.markdown('<p class="chart-title">Ringkasan 5 Jenis Muatan</p>', unsafe_allow_html=True)
-            tbl_cg = cg_agg[["Jenis_Muatan", "Export_Ton", "Import_Ton", "Neraca_Ton", "Port_Calls", "Share"]].copy()
-            tbl_cg.columns = ["Jenis Muatan", "Export (Ton)", "Import (Ton)", "Neraca (Ton)", "Port Calls", "Kontribusi"]
-            total_row = pd.DataFrame(
-                [
-                    {
-                        "Jenis Muatan": "Total",
-                        "Export (Ton)": tbl_cg["Export (Ton)"].sum(),
-                        "Import (Ton)": tbl_cg["Import (Ton)"].sum(),
-                        "Neraca (Ton)": tbl_cg["Neraca (Ton)"].sum(),
-                        "Port Calls": tbl_cg["Port Calls"].sum(),
-                        "Kontribusi": tbl_cg["Kontribusi"].sum(),
-                    }
-                ]
-            )
-            tbl_show = pd.concat([tbl_cg, total_row], ignore_index=True)
-            styled = (
-                tbl_show.style.format(
-                    {
-                        "Export (Ton)": "{:,.0f}",
-                        "Import (Ton)": "{:,.0f}",
-                        "Neraca (Ton)": "{:,.0f}",
-                        "Port Calls": "{:,.0f}",
-                        "Kontribusi": "{:.2f}%",
-                    }
+            rows_html = ""
+            for _, r in cg_agg.iterrows():
+                bal = r["Neraca_Ton"]
+                cls = "neg" if bal < 0 else ("pos" if bal > 0 else "")
+                rows_html += (
+                    f"<tr>"
+                    f"<td>{r['Jenis_Muatan']}</td>"
+                    f"<td>{int(r['Export_Ton']):,}</td>"
+                    f"<td>{int(r['Import_Ton']):,}</td>"
+                    f'<td class="{cls}">{int(bal):,}</td>'
+                    f"<td>{int(r['Port_Calls']):,}</td>"
+                    f"<td>{r['Share']:.2f}%</td>"
+                    f"</tr>"
                 )
-                .map(style_balance_col, subset=["Neraca (Ton)"])
+            tot_exp = int(cg_agg["Export_Ton"].sum())
+            tot_imp = int(cg_agg["Import_Ton"].sum())
+            tot_bal = int(cg_agg["Neraca_Ton"].sum())
+            tot_calls = int(cg_agg["Port_Calls"].sum())
+            tot_sh = cg_agg["Share"].sum()
+            rows_html += (
+                f'<tr class="total-row">'
+                f"<td>Total</td>"
+                f"<td>{tot_exp:,}</td>"
+                f"<td>{tot_imp:,}</td>"
+                f"<td>{tot_bal:,}</td>"
+                f"<td>{tot_calls:,}</td>"
+                f"<td>{tot_sh:.2f}%</td>"
+                f"</tr>"
             )
-            st.dataframe(styled, width="stretch", hide_index=True, height=265)
+            st.markdown(
+                f"""
+                <div class="pbi-table-wrap">
+                    <table class="pbi-table">
+                        <thead>
+                            <tr>
+                                <th>Jenis Muatan</th>
+                                <th>Export (Ton)</th>
+                                <th>Import (Ton)</th>
+                                <th>Neraca (Ton)</th>
+                                <th>Port Calls</th>
+                                <th>Kontribusi</th>
+                            </tr>
+                        </thead>
+                        <tbody>{rows_html}</tbody>
+                    </table>
+                </div>
+                """,
+                unsafe_allow_html=True,
+            )
 
 
 # ===========================================================================
@@ -793,9 +984,9 @@ else:
     with k3:
         render_kpi("Terminal Offshore", fmt_int(n_off), CORAL)
     with k4:
-        render_kpi("Volume Terminal Offshore", fmt_short(vol_off), BLUE)
+        render_kpi("Volume Terminal Offshore", fmt_pbi(vol_off), BLUE)
 
-    r1c1, r1c2 = st.columns([1.22, 1])
+    r1c1, r1c2 = st.columns([1.18, 1])
     with r1c1:
         with st.container(border=True):
             st.markdown(
@@ -817,17 +1008,19 @@ else:
                 .reset_index()
             )
             tm["Neraca_Ton"] = tm["Export_Ton"] - tm["Import_Ton"]
-            tm = tm[tm["Total_Ton"] > 0]
+            tm = tm[tm["Total_Ton"] > 0].copy()
+            tm["LabelVal"] = tm["Total_Ton"].apply(lambda v: f"{v / 1e6:.0f}M" if v >= 1e6 else fmt_pbi(v))
             fig_tm = px.treemap(
                 tm,
                 path=["Pulau", "Provinsi"],
                 values="Total_Ton",
                 color="Pulau",
                 color_discrete_map=ISLAND_COLORS,
-                custom_data=["Export_Ton", "Import_Ton", "Neraca_Ton", "Port_Calls"],
+                custom_data=["Export_Ton", "Import_Ton", "Neraca_Ton", "Port_Calls", "LabelVal"],
             )
+            # Show clean "M" format matching Power BI (1158M, 994M, 447M, 406M) — never "G"!
             fig_tm.update_traces(
-                texttemplate="<b>%{label}</b><br>%{value:.3s}",
+                texttemplate="<b>%{label}</b><br>%{customdata[4]}",
                 hovertemplate=(
                     "<b>%{label}</b><br>"
                     "Total Volume: %{value:,.0f} ton<br>"
@@ -855,29 +1048,34 @@ else:
             )
             share_top10 = (top10["Total_Ton"].sum() / max(df["Total_Ton"].sum(), 1)) * 100
             st.markdown(
-                f'<p class="chart-sub">Menyumbang {share_top10:.2f}% dari total volume pada filter aktif</p>',
+                f'<p class="chart-sub">Menyumbang {share_top10:.2f}% dari total volume nasional</p>',
                 unsafe_allow_html=True,
             )
+            # Truncate only axis label nicely if extremely long (full name stays in hover!)
+            top10["ShortName"] = top10["portname"].apply(lambda s: s if len(s) <= 24 else s[:22] + "...")
             fig_top10 = go.Figure(
                 go.Bar(
                     x=top10["Total_Ton"],
-                    y=top10["portname"],
+                    y=top10["ShortName"],
                     orientation="h",
                     marker_color=TEAL,
-                    text=[fmt_short(v) for v in top10["Total_Ton"]],
+                    width=0.6,
+                    text=[fmt_bn_axis(v) if v >= 1e8 else fmt_pbi(v) for v in top10["Total_Ton"]],
                     textposition="outside",
+                    textfont=dict(size=9.5, color=TEXT),
+                    customdata=top10["portname"],
                     cliponaxis=False,
-                    hovertemplate="%{y}<br>Total Volume: %{x:,.0f} ton<extra></extra>",
+                    hovertemplate="%{customdata}<br>Total Volume: %{x:,.0f} ton<extra></extra>",
                 )
             )
             fig_top10.update_layout(
-                **base_layout(height=320, show_legend=False, margin=dict(l=8, r=52, t=6, b=6))
+                **base_layout(height=320, show_legend=False, margin=dict(l=6, r=52, t=6, b=6))
             )
-            fig_top10.update_xaxes(visible=False)
-            fig_top10.update_yaxes(title="")
+            fig_top10.update_xaxes(visible=False, range=[0, top10["Total_Ton"].max() * 1.2])
+            fig_top10.update_yaxes(title="", automargin=True, tickfont=dict(size=9.5))
             st.plotly_chart(fig_top10, width="stretch", config={"displayModeBar": False})
 
-    r2c1, r2c2 = st.columns([0.85, 1.35])
+    r2c1, r2c2 = st.columns([0.82, 1.38])
     with r2c1:
         with st.container(border=True):
             st.markdown(
@@ -894,6 +1092,8 @@ else:
                 .reset_index()
                 .sort_values("Export_Ton", ascending=True)
             )
+            max_pl = (pl["Export_Ton"] + pl["Import_Ton"]).max()
+            tv_pl, tt_pl = fmt_axis_ticks_bn(max_pl, 0.5e9 if max_pl >= 1e9 else 0.2e9)
             fig_pl = go.Figure()
             fig_pl.add_trace(
                 go.Bar(
@@ -915,20 +1115,20 @@ else:
                     hovertemplate="%{y}<br>Impor: %{x:,.0f} ton<extra></extra>",
                 )
             )
-            fig_pl.update_layout(barmode="stack", **base_layout(height=330, margin=dict(l=8, r=12, t=28, b=12)))
-            fig_pl.update_xaxes(tickformat=".2s", gridcolor="#E2E8F0", title="")
-            fig_pl.update_yaxes(title="")
+            fig_pl.update_layout(barmode="stack", **base_layout(height=330, margin=dict(l=6, r=12, t=28, b=12)))
+            fig_pl.update_xaxes(tickvals=tv_pl, ticktext=tt_pl, tickangle=0, gridcolor="#E2E8F0", title="")
+            fig_pl.update_yaxes(title="", automargin=True)
             st.plotly_chart(fig_pl, width="stretch", config={"displayModeBar": False})
 
     with r2c2:
         with st.container(border=True):
-            tc1, tc2, tc3 = st.columns([1.8, 1.4, 0.85])
+            tc1, tc2, tc3 = st.columns([1.8, 1.35, 0.65])
             with tc1:
                 st.markdown('<p class="chart-title">Rincian 101 Pelabuhan Indonesia</p>', unsafe_allow_html=True)
             with tc2:
                 q = st.text_input(
                     "Cari pelabuhan",
-                    placeholder="Cari nama, kode, atau provinsi...",
+                    placeholder="Cari pelabuhan...",
                     label_visibility="collapsed",
                     key="p3_search",
                 )
@@ -943,7 +1143,6 @@ else:
                 .reset_index()
             )
             ports_agg["Neraca_Ton"] = ports_agg["Export_Ton"] - ports_agg["Import_Ton"]
-            # Include inactive ports like fso91 when no cargo/year filter excludes them
             if not sel_tahun and not sel_muatan:
                 missing = dim_f[~dim_f["portid"].isin(ports_agg["portid"])][
                     ["portid", "portname", "Provinsi", "Tipe_Lokasi"]
@@ -972,7 +1171,7 @@ else:
             ]
             with tc3:
                 st.download_button(
-                    "Unduh CSV",
+                    "CSV",
                     data=tbl_p.to_csv(index=False).encode("utf-8"),
                     file_name="ringkasan_pelabuhan_indonesia.csv",
                     mime="text/csv",
@@ -991,4 +1190,13 @@ else:
                 )
                 .map(style_balance_col, subset=["Neraca (Ton)"])
             )
-            st.dataframe(styled_p, width="stretch", hide_index=True, height=300)
+            st.dataframe(
+                styled_p,
+                width="stretch",
+                hide_index=True,
+                height=300,
+                column_config={
+                    "Port ID": st.column_config.TextColumn(width="small"),
+                    "Tipe": st.column_config.TextColumn(width="small"),
+                },
+            )
