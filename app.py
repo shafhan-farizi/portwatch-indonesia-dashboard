@@ -172,7 +172,7 @@ st.markdown(
             margin-bottom: 14px !important;
         }}
         div[class*="st-key-card_"] [data-testid="stVerticalBlock"] {{
-            gap: 4px !important;
+            gap: 8px !important;
         }}
         /* KPI cards — strict equal height, crisp white box, generous padding */
         .kpi-card {{
@@ -222,19 +222,21 @@ st.markdown(
         }}
         /* Chart titles */
         .chart-title {{
+            display: block !important;
             font-size: clamp(0.88rem, 0.98vw, 1.02rem) !important;
             font-weight: 700 !important;
             color: {TEXT} !important;
-            margin: 0 0 2px 0 !important;
+            margin: 0 0 4px 0 !important;
             padding: 0 !important;
-            line-height: 1.3 !important;
+            line-height: 1.35 !important;
         }}
         .chart-sub {{
+            display: block !important;
             font-size: 0.77rem !important;
             color: {MUTED} !important;
             margin: 0 0 8px 0 !important;
             padding: 0 !important;
-            line-height: 1.3 !important;
+            line-height: 1.35 !important;
         }}
         /* Power BI style navy-header table (Page 2 Summary Matrix) */
         table.pbi-table {{
@@ -548,8 +550,11 @@ if page == "Hal. 1: Ringkasan":
         with st.container(key="card_p1_line"):
             hc1, hc2 = st.columns([3.2, 1.0])
             with hc1:
-                st.markdown('<p class="chart-title">Tren Ekspor vs Impor</p>', unsafe_allow_html=True)
-                st.markdown('<p class="chart-sub">Catatan: data 2026 YTD s.d. 20 Nov</p>', unsafe_allow_html=True)
+                st.markdown(
+                    '<p class="chart-title">Tren Ekspor vs Impor</p>'
+                    '<p class="chart-sub">Catatan: data 2026 YTD s.d. 20 Nov</p>',
+                    unsafe_allow_html=True,
+                )
             with hc2:
                 grain = st.selectbox(
                     "Tingkat Waktu",
