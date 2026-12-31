@@ -75,97 +75,114 @@ st.markdown(
             visibility: hidden;
         }}
         /* Hero banner container holding title (left) + Page Navigator (right) */
-        div[data-testid="stVerticalBlockBorderWrapper"].hero-wrap,
         div.st-key-hero_banner {{
-            background-color: {NAVY};
-            border: 2px solid {TEAL};
-            border-radius: 10px;
-            padding: 10px 18px;
-            margin-bottom: 10px;
+            background-color: {NAVY} !important;
+            border: 2px solid {TEAL} !important;
+            border-radius: 10px !important;
+            padding: 18px 24px !important;
+            margin-bottom: 14px !important;
+            box-shadow: 0 2px 6px rgba(15, 45, 92, 0.14) !important;
         }}
         div.st-key-hero_banner [data-testid="stHorizontalBlock"] {{
-            align-items: center;
-            flex-wrap: wrap;
+            align-items: center !important;
+            gap: 12px !important;
         }}
-        .hero-title {{
-            color: #FFFFFF;
-            font-size: clamp(0.95rem, 1.3vw, 1.32rem);
-            font-weight: 700;
-            letter-spacing: 0.01em;
-            margin: 0;
-            line-height: 1.25;
-        }}
-        .hero-sub {{
-            color: #CBD5E1;
-            font-size: clamp(0.72rem, 0.85vw, 0.84rem);
-            margin: 3px 0 0 0;
-        }}
-        /* Page Navigator pills inside dark navy banner */
-        div.st-key-hero_banner div[data-testid="stRadio"] > div {{
-            flex-direction: row;
-            justify-content: flex-end;
-            gap: 6px;
-            flex-wrap: wrap;
-        }}
-        div.st-key-hero_banner div[data-testid="stRadio"] label {{
-            background: {NAVY_BTN};
-            border: 1px solid #3B5998;
-            border-radius: 7px;
-            padding: 6px 12px;
-            margin: 0;
-            cursor: pointer;
-            text-align: center;
-            transition: all 0.15s ease;
-        }}
-        div.st-key-hero_banner div[data-testid="stRadio"] label p {{
-            color: #E2E8F0 !important;
-            font-size: 0.78rem !important;
-            font-weight: 600 !important;
-            line-height: 1.2 !important;
-            white-space: nowrap;
-        }}
-        div.st-key-hero_banner div[data-testid="stRadio"] label:hover {{
-            background: #2563EB;
-        }}
-        div.st-key-hero_banner div[data-testid="stRadio"] label:has(input:checked) {{
-            background: {TEAL};
-            border: 1.5px solid #2DD4BF;
-        }}
-        div.st-key-hero_banner div[data-testid="stRadio"] label:has(input:checked) p {{
-            color: #FFFFFF !important;
-            font-weight: 700 !important;
-        }}
-        /* Hide radio circle dot completely across Streamlit versions */
-        div.st-key-hero_banner div[data-testid="stRadio"] label > div:first-child,
-        div.st-key-hero_banner div[data-testid="stRadio"] [data-baseweb="radio"] > div:first-child,
-        div.st-key-hero_banner div[data-testid="stRadio"] label > div:not(:has([data-testid="stMarkdownContainer"])),
-        div.st-key-hero_banner div[data-testid="stRadio"] svg,
-        div.st-key-hero_banner div[data-testid="stRadio"] input {{
-            display: none !important;
-            width: 0 !important;
-            height: 0 !important;
+        div.st-key-hero_banner [data-testid="stVerticalBlock"],
+        div.st-key-hero_banner [data-testid="stElementContainer"] {{
+            gap: 0 !important;
             margin: 0 !important;
             padding: 0 !important;
         }}
-        @media (max-width: 1100px) {{
-            div.st-key-hero_banner [data-testid="stColumn"] {{
-                flex: 1 1 100% !important;
-                width: 100% !important;
-            }}
-            div.st-key-hero_banner div[data-testid="stRadio"] > div {{
-                justify-content: flex-start;
-                margin-top: 6px;
-            }}
+        div.st-key-hero_banner [data-testid="stMarkdownContainer"] {{
+            padding: 2px 0 !important;
         }}
-        /* KPI cards — strict equal height, no mid-number wrapping, clean 1-2 line labels */
+        .hero-title {{
+            color: #FFFFFF !important;
+            font-size: clamp(1.0rem, 1.3vw, 1.32rem) !important;
+            font-weight: 700 !important;
+            letter-spacing: 0.01em !important;
+            margin: 0 0 5px 0 !important;
+            line-height: 1.28 !important;
+            padding: 0 !important;
+        }}
+        .hero-sub {{
+            color: #CBD5E1 !important;
+            font-size: clamp(0.74rem, 0.85vw, 0.84rem) !important;
+            margin: 0 !important;
+            line-height: 1.35 !important;
+            padding: 0 !important;
+        }}
+        /* Page Navigator buttons inside dark navy banner (zero bullet dots!) */
+        div.st-key-hero_banner button {{
+            border-radius: 7px !important;
+            padding: 8px 10px !important;
+            font-size: 0.79rem !important;
+            line-height: 1.2 !important;
+            min-height: 40px !important;
+            white-space: nowrap !important;
+            transition: all 0.15s ease !important;
+        }}
+        div.st-key-hero_banner button[kind="secondary"] {{
+            background-color: {NAVY_BTN} !important;
+            border: 1px solid #3B5998 !important;
+            color: #E2E8F0 !important;
+            font-weight: 500 !important;
+        }}
+        div.st-key-hero_banner button[kind="secondary"]:hover {{
+            background-color: #2563EB !important;
+            border-color: #60A5FA !important;
+            color: #FFFFFF !important;
+        }}
+        div.st-key-hero_banner button[kind="primary"] {{
+            background-color: {TEAL} !important;
+            border: 1.5px solid #2DD4BF !important;
+            color: #FFFFFF !important;
+            font-weight: 700 !important;
+        }}
+        div.st-key-hero_banner button p {{
+            font-size: 0.79rem !important;
+            margin: 0 !important;
+            color: inherit !important;
+        }}
+        /* Filter slicer white cards (matching Power BI!) */
+        div[class*="st-key-slicer_"] {{
+            background-color: {CARD_BG} !important;
+            border: 1px solid {BORDER} !important;
+            border-radius: 8px !important;
+            padding: 10px 14px 12px 14px !important;
+            box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05) !important;
+            margin-bottom: 12px !important;
+        }}
+        div[class*="st-key-slicer_"] [data-testid="stVerticalBlock"] {{
+            gap: 4px !important;
+        }}
+        div[class*="st-key-slicer_"] .stMultiSelect label p {{
+            font-size: 0.78rem !important;
+            font-weight: 700 !important;
+            color: {NAVY} !important;
+            margin-bottom: 2px !important;
+        }}
+        /* Chart & table white cards (st.container(key="card_...")) — guaranteed solid #FFFFFF! */
+        div[class*="st-key-card_"] {{
+            background-color: {CARD_BG} !important;
+            border: 1px solid {BORDER} !important;
+            border-radius: 10px !important;
+            padding: 16px 18px 12px 18px !important;
+            box-shadow: 0 1px 4px rgba(15, 23, 42, 0.06) !important;
+            margin-bottom: 14px !important;
+        }}
+        div[class*="st-key-card_"] [data-testid="stVerticalBlock"] {{
+            gap: 4px !important;
+        }}
+        /* KPI cards — strict equal height, crisp white box, generous padding */
         .kpi-card {{
             background: {CARD_BG};
             border: 1px solid {BORDER};
             border-radius: 10px;
-            padding: 10px 12px;
-            box-shadow: 0 1px 3px rgba(15, 23, 42, 0.06);
-            margin-bottom: 10px;
-            height: 92px;
+            padding: 14px 16px;
+            box-shadow: 0 1px 4px rgba(15, 23, 42, 0.06);
+            margin-bottom: 14px;
+            height: 96px;
             display: flex;
             flex-direction: column;
             justify-content: center;
@@ -176,8 +193,8 @@ st.markdown(
             font-size: clamp(0.68rem, 0.76vw, 0.78rem);
             color: #475569;
             font-weight: 500;
-            margin-bottom: 4px;
-            line-height: 1.15;
+            margin-bottom: 5px;
+            line-height: 1.18;
             white-space: normal;
         }}
         .kpi-value {{
@@ -203,34 +220,21 @@ st.markdown(
             line-height: 1.15;
             white-space: nowrap;
         }}
-        /* Chart containers */
+        /* Chart titles */
         .chart-title {{
-            font-size: clamp(0.86rem, 0.96vw, 1.0rem);
-            font-weight: 700;
-            color: {TEXT};
-            margin: 0 0 2px 0;
+            font-size: clamp(0.88rem, 0.98vw, 1.02rem) !important;
+            font-weight: 700 !important;
+            color: {TEXT} !important;
+            margin: 0 0 2px 0 !important;
+            padding: 0 !important;
+            line-height: 1.3 !important;
         }}
         .chart-sub {{
-            font-size: 0.76rem;
-            color: {MUTED};
-            margin: 0 0 6px 0;
-        }}
-        div[data-testid="stVerticalBlockBorderWrapper"] {{
-            background: {CARD_BG};
-            border: 1px solid {BORDER};
-            border-radius: 10px;
-            padding: 12px 14px 8px 14px;
-            box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05);
-        }}
-        /* Filter slicer cards */
-        .stMultiSelect label p {{
-            font-size: 0.80rem !important;
-            font-weight: 700 !important;
-            color: {NAVY} !important;
-        }}
-        div[data-testid="stMultiSelect"] > div {{
-            background-color: {CARD_BG};
-            border-radius: 8px;
+            font-size: 0.77rem !important;
+            color: {MUTED} !important;
+            margin: 0 0 8px 0 !important;
+            padding: 0 !important;
+            line-height: 1.3 !important;
         }}
         /* Power BI style navy-header table (Page 2 Summary Matrix) */
         table.pbi-table {{
@@ -443,11 +447,12 @@ PAGE_SUBTITLES = {
     "Hal. 3: Wilayah": "Persebaran Provinsi, Pelabuhan & Offshore  |  IMF PortWatch (101 Pelabuhan, 1 Jan 2019 – 20 Nov 2026)",
 }
 
+PAGE_LIST = list(PAGE_SUBTITLES.keys())
 if "page" not in st.session_state:
-    st.session_state["page"] = "Hal. 1: Ringkasan"
+    st.session_state["page"] = PAGE_LIST[0]
 
 with st.container(key="hero_banner"):
-    hc_left, hc_right = st.columns([1.85, 1.15])
+    hc_left, hc_right = st.columns([1.9, 1.1])
     with hc_left:
         st.markdown(
             f"""
@@ -457,13 +462,15 @@ with st.container(key="hero_banner"):
             unsafe_allow_html=True,
         )
     with hc_right:
-        page = st.radio(
-            "Navigasi Halaman",
-            options=list(PAGE_SUBTITLES.keys()),
-            key="page",
-            horizontal=True,
-            label_visibility="collapsed",
-        )
+        nb1, nb2, nb3 = st.columns(3)
+        for col_b, p_name, p_key in zip((nb1, nb2, nb3), PAGE_LIST, ("nav_p1", "nav_p2", "nav_p3")):
+            with col_b:
+                btn_type = "primary" if st.session_state["page"] == p_name else "secondary"
+                if st.button(p_name, key=p_key, type=btn_type, width="stretch"):
+                    st.session_state["page"] = p_name
+                    st.rerun()
+
+page = st.session_state["page"]
 
 # Persist filter keys across pages
 for fk in ("f_tahun", "f_muatan", "f_lokasi", "f_provinsi"):
@@ -472,17 +479,21 @@ for fk in ("f_tahun", "f_muatan", "f_lokasi", "f_provinsi"):
 
 fc1, fc2, fc3, fc4 = st.columns(4)
 with fc1:
-    sel_tahun = st.multiselect("Periode Tahun", status_order, key="f_tahun", placeholder="All")
+    with st.container(key="slicer_tahun"):
+        sel_tahun = st.multiselect("Periode Tahun", status_order, key="f_tahun", placeholder="All")
 with fc2:
-    sel_muatan = st.multiselect("Jenis Muatan", CARGO_ORDER, key="f_muatan", placeholder="All")
+    with st.container(key="slicer_muatan"):
+        sel_muatan = st.multiselect("Jenis Muatan", CARGO_ORDER, key="f_muatan", placeholder="All")
 with fc3:
-    sel_lokasi = st.multiselect(
-        "Tipe Lokasi", sorted(dim_port["Tipe_Lokasi"].unique()), key="f_lokasi", placeholder="All"
-    )
+    with st.container(key="slicer_lokasi"):
+        sel_lokasi = st.multiselect(
+            "Tipe Lokasi", sorted(dim_port["Tipe_Lokasi"].unique()), key="f_lokasi", placeholder="All"
+        )
 with fc4:
-    sel_prov = st.multiselect(
-        "Provinsi / Wilayah", sorted(dim_port["Provinsi"].unique()), key="f_provinsi", placeholder="All"
-    )
+    with st.container(key="slicer_provinsi"):
+        sel_prov = st.multiselect(
+            "Provinsi / Wilayah", sorted(dim_port["Provinsi"].unique()), key="f_provinsi", placeholder="All"
+        )
 
 # Apply synchronized filters
 df = df_all
@@ -534,7 +545,7 @@ if page == "Hal. 1: Ringkasan":
 
     r1c1, r1c2 = st.columns([1.95, 1])
     with r1c1:
-        with st.container(border=True):
+        with st.container(key="card_p1_line"):
             hc1, hc2 = st.columns([3.2, 1.0])
             with hc1:
                 st.markdown('<p class="chart-title">Tren Ekspor vs Impor</p>', unsafe_allow_html=True)
@@ -614,7 +625,7 @@ if page == "Hal. 1: Ringkasan":
             st.plotly_chart(fig_line, width="stretch", config={"displayModeBar": False})
 
     with r1c2:
-        with st.container(border=True):
+        with st.container(key="card_p1_pie"):
             st.markdown('<p class="chart-title">Proporsi Ekspor vs Impor</p>', unsafe_allow_html=True)
             st.markdown('<p class="chart-sub">&nbsp;</p>', unsafe_allow_html=True)
             exp_lbl = fmt_pbi(total_exp)
@@ -644,7 +655,7 @@ if page == "Hal. 1: Ringkasan":
 
     r2c1, r2c2 = st.columns([0.96, 1.04])
     with r2c1:
-        with st.container(border=True):
+        with st.container(key="card_p1_top5"):
             st.markdown('<p class="chart-title">Top 5 Provinsi Berdasarkan Total Volume</p>', unsafe_allow_html=True)
             top5 = (
                 df.groupby("Provinsi", observed=True)["Total_Ton"]
@@ -675,7 +686,7 @@ if page == "Hal. 1: Ringkasan":
             st.plotly_chart(fig_top5, width="stretch", config={"displayModeBar": False})
 
     with r2c2:
-        with st.container(border=True):
+        with st.container(key="card_p1_combo"):
             st.markdown(
                 '<p class="chart-title">Tren Port Calls & Rata-rata Volume Bulanan</p>',
                 unsafe_allow_html=True,
@@ -778,7 +789,7 @@ elif page == "Hal. 2: Muatan":
 
     r1c1, r1c2 = st.columns(2)
     with r1c1:
-        with st.container(border=True):
+        with st.container(key="card_p2_cc"):
             st.markdown('<p class="chart-title">Ekspor vs Impor per Jenis Muatan</p>', unsafe_allow_html=True)
             st.markdown(
                 '<p class="chart-sub">Dry Bulk menopang surplus, Container satu-satunya defisit</p>',
@@ -823,7 +834,7 @@ elif page == "Hal. 2: Muatan":
             st.plotly_chart(fig_cc, width="stretch", config={"displayModeBar": False})
 
     with r1c2:
-        with st.container(border=True):
+        with st.container(key="card_p2_sc"):
             st.markdown('<p class="chart-title">Total Volume vs Frekuensi Kunjungan</p>', unsafe_allow_html=True)
             st.markdown(
                 '<p class="chart-sub">Kapasitas tinggi Dry Bulk vs frekuensi tinggi Tanker</p>',
@@ -883,7 +894,7 @@ elif page == "Hal. 2: Muatan":
 
     r2c1, r2c2 = st.columns(2)
     with r2c1:
-        with st.container(border=True):
+        with st.container(key="card_p2_100"):
             st.markdown('<p class="chart-title">Tren Proporsi 5 Jenis Muatan</p>', unsafe_allow_html=True)
             st.markdown(
                 '<p class="chart-sub">Dominasi stabil Dry Bulk & kenaikan bertahap Tanker</p>',
@@ -931,7 +942,7 @@ elif page == "Hal. 2: Muatan":
             st.plotly_chart(fig_100, width="stretch", config={"displayModeBar": False})
 
     with r2c2:
-        with st.container(border=True):
+        with st.container(key="card_p2_tbl"):
             st.markdown('<p class="chart-title">Ringkasan 5 Jenis Muatan</p>', unsafe_allow_html=True)
             rows_html = ""
             for _, r in cg_agg.iterrows():
@@ -1005,7 +1016,7 @@ else:
 
     r1c1, r1c2 = st.columns([1.18, 1])
     with r1c1:
-        with st.container(border=True):
+        with st.container(key="card_p3_tm"):
             st.markdown(
                 '<p class="chart-title">Persebaran Volume per Pulau & Provinsi</p>',
                 unsafe_allow_html=True,
@@ -1051,7 +1062,7 @@ else:
             st.plotly_chart(fig_tm, width="stretch", config={"displayModeBar": False})
 
     with r1c2:
-        with st.container(border=True):
+        with st.container(key="card_p3_top10"):
             st.markdown(
                 '<p class="chart-title">Top 10 Pelabuhan Berdasarkan Total Volume</p>',
                 unsafe_allow_html=True,
@@ -1094,7 +1105,7 @@ else:
 
     r2c1, r2c2 = st.columns([0.82, 1.38])
     with r2c1:
-        with st.container(border=True):
+        with st.container(key="card_p3_pl"):
             st.markdown(
                 '<p class="chart-title">Ekspor vs Impor per Pulau & Offshore</p>',
                 unsafe_allow_html=True,
@@ -1138,7 +1149,7 @@ else:
             st.plotly_chart(fig_pl, width="stretch", config={"displayModeBar": False})
 
     with r2c2:
-        with st.container(border=True):
+        with st.container(key="card_p3_tbl"):
             tc1, tc2, tc3 = st.columns([1.8, 1.35, 0.65])
             with tc1:
                 st.markdown('<p class="chart-title">Rincian 101 Pelabuhan Indonesia</p>', unsafe_allow_html=True)
